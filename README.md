@@ -1505,7 +1505,7 @@ The final repository represents the evolution of the project from its initial pr
 
 <br>
 
-### <p align="center"> <img src="https://github.com/user-attachments/assets/517fc573-7607-4c5d-82a7-38383cc0537d" />
+### <p align="center"> <img src="https://github.com/user-attachments/assets/44bd77f8-5e85-4584-8069-c789ade3b1bc" />
 
 
 <br><br>
