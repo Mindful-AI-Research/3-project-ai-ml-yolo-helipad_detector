@@ -1,4 +1,4 @@
-name: Deploy presentation to GitHub Pages
+name: Deploy presentation to GitHub Pages via Acions
 
 on:
   push:
@@ -25,6 +25,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+
+      # Falha o deploy cedo se o MP3 não estiver dentro de site/
+      # (o nome é case-sensitive no GitHub Pages)
+      - name: Verify files to be published
+        run: |
+          test -f site/index.html || { echo "::error::site/index.html não encontrado"; exit 1; }
+          test -f site/Passacaglia_Deep_House_Remix.mp3 || { echo "::error::site/Passacaglia_Deep_House_Remix.mp3 não encontrado"; exit 1; }
+          ls -lh site/
+
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
