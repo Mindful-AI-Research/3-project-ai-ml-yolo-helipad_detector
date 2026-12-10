@@ -22,10 +22,6 @@
 
 <br><br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
-
-<br><br>
-<!-- ========= Ebnd title ========= -->
 
 <div align="center">
 
@@ -42,6 +38,12 @@
 </div>
 
 <br><br>
+
+<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+
+<br><br>
+<!-- ========= Ebnd title ========= -->
+
 
 <!-- ========= START TEASER ========= -->
 ###### <p align="center"> *Not every rooftop is just* ... ***A rooftop*** ... 👀
