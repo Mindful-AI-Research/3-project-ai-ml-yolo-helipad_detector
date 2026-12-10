@@ -449,8 +449,8 @@ TR = {
 },
 
 "map.density.caption": {
-    "en": "Interactive point and heatmap visualization of the Discovery Dataset from other Brazilian states. Rendered locally with Folium and OpenStreetMap—no API key or account required.",
-    "pt": "Visualização interativa em pontos e mapa de calor do Dataset de Descoberta em outros estados brasileiros. Renderizada localmente com Folium e OpenStreetMap, sem necessidade de chave de API ou conta.",
+    "en": "Interactive point and heatmap visualization of the Discovery Dataset from other Brazilian states. Rendered locally with MapLibre GL and OpenStreetMap—no API key or account required.",
+    "pt": "Visualização interativa em pontos e mapa de calor do Dataset de Descoberta em outros estados brasileiros. Renderizada localmente com MapLibre GL e OpenStreetMap, sem necessidade de chave de API ou conta.",
 },
 
 "map.density.no_coords": {
