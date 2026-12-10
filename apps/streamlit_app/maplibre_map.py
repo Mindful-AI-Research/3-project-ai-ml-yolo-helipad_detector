@@ -61,6 +61,7 @@ def render_map_html(spec: dict) -> str:
 _TEMPLATE = r"""<!doctype html>
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<base target="_blank">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@__VER__/dist/maplibre-gl.css">
 <style>
   html,body{margin:0;height:100%;background:#05080b;overflow:hidden;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -191,27 +192,28 @@ function vectorLayers(lang){
 var VEC_IDS=[];
 
 /* ---------- basemaps ---------- */
-var CARTO=function(k){return ['a','b','c','d'].map(function(s){return 'https://'+s+'.basemaps.cartocdn.com/'+k+'/{z}/{x}/{y}.png';});};
+var OSM_TILES=['https://tile.openstreetmap.org/{z}/{x}/{y}.png'];
+var OSM_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
 var BASES={
   vector:{},
-  dark:{tiles:CARTO('dark_all'),max:20,attr:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'},
-  light:{tiles:CARTO('light_all'),max:20,attr:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'},
+  dark:{tiles:OSM_TILES,max:19,attr:OSM_ATTR},   /* OSM street map, inverted to dark through raster paint (see TINT.dark) */
+  light:{tiles:OSM_TILES,max:19,attr:OSM_ATTR},
   satellite:{tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],max:19,
     attr:'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'}
 };
-var order=['vector','dark','light','satellite'];
+var order=['satellite','dark','light','vector'];   /* tab order: Satellite, Dark, Light, Teal */
 /* Level-1 art direction: the raster basemaps are tinted to the project palette (deep teal on near-black).
    `tint` = colour laid over the basemap (under markers), `paint` = raster adjustments. */
 var TINT={
   vector:{color:'#0e756d',opacity:0,paint:{}},
-  dark:{color:'#0e756d',opacity:.20,paint:{'raster-saturation':-.35,'raster-contrast':.12,'raster-brightness-max':.92}},
+  dark:{color:'#0e756d',opacity:.16,paint:{'raster-brightness-min':.94,'raster-brightness-max':.04,'raster-hue-rotate':180,'raster-saturation':-.25,'raster-contrast':.05}},
   light:{color:'#14b8a6',opacity:.07,paint:{'raster-saturation':-.2,'raster-contrast':.04}},
   satellite:{color:'#04252a',opacity:.22,paint:{'raster-saturation':-.2,'raster-contrast':.1,'raster-brightness-max':.95}}
 };
 var style={version:8,projection:{type:'globe'},sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#05080b'}}]};
 style.glyphs=VEC_GLYPHS;
 style.sources.ofm={type:'vector',url:VEC_URL,attribution:VEC_ATTR};
-var initBase=(S.base==='dark'&&S.vector!==false)?'vector':S.base;
+var initBase=S.base;var curBase=initBase;
 vectorLayers(S.lang).forEach(function(l){VEC_IDS.push(l.id);l.layout=Object.assign({visibility:initBase==='vector'?'visible':'none'},l.layout||{});style.layers.push(l);});
 order.forEach(function(k){
   if(k==='vector')return;
@@ -250,6 +252,7 @@ function applyFit(){
     var b=document.createElement('button');b.textContent=(S.labels&&S.labels[k])||k;b.dataset.k=k;
     if(k===initBase)b.className='on';
     b.onclick=function(){
+      curBase=k;
       order.forEach(function(j){if(j!=='vector')map.setLayoutProperty('base-'+j,'visibility',j===k?'visible':'none');});
       VEC_IDS.forEach(function(id){map.setLayoutProperty(id,'visibility',k==='vector'?'visible':'none');});
       if(map.getLayer('tint')){map.setPaintProperty('tint','fill-color',TINT[k].color);map.setPaintProperty('tint','fill-opacity',TINT[k].opacity);}
@@ -379,7 +382,7 @@ map.on('sourcedata',function(e){if(e.sourceId==='ofm'&&e.tile)vecOk=true;});
 map.on('error',function(e){
   dbg('map error src='+(e&&e.sourceId)+' '+(e&&e.error&&e.error.message));
   // vector basemap unreachable (blocked CDN, offline, ...): fall back to the raster Dark base so the map never stays blank
-  if(e&&e.sourceId==='ofm'&&!/fonts\/|Source layer/.test((e.error&&e.error.message)||'')&&!vecOk&&++vecErr>=3&&initBase==='vector'&&!window.__vecFell){window.__vecFell=true;dbg('vector basemap failed -> raster fallback');useBase('dark');}
+  if(e&&e.sourceId==='ofm'&&!/fonts\/|Source layer/.test((e.error&&e.error.message)||'')&&!vecOk&&++vecErr>=3&&curBase==='vector'&&!window.__vecFell){window.__vecFell=true;dbg('vector basemap failed -> raster fallback');useBase('dark');}
 });
 map.on('load',function(){
   try{map.setSky({'sky-color':'#04101a','sky-horizon-blend':.5,'horizon-color':'#0e756d','horizon-fog-blend':.6,'fog-color':'#05080b','fog-ground-blend':.9,
