@@ -201,7 +201,7 @@ var BASES={
   satellite:{tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],max:19,
     attr:'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'}
 };
-var order=['satellite','dark','light','vector'];   /* tab order: Satellite, Dark, Light, Teal */
+var order=['satellite','dark','light'];   /* tab order: Satellite, Dark, Light (the vector "Teal" base was removed) */
 /* Level-1 art direction: the raster basemaps are tinted to the project palette (deep teal on near-black).
    `tint` = colour laid over the basemap (under markers), `paint` = raster adjustments. */
 var TINT={
@@ -211,10 +211,7 @@ var TINT={
   satellite:{color:'#04252a',opacity:.22,paint:{'raster-saturation':-.2,'raster-contrast':.1,'raster-brightness-max':.95}}
 };
 var style={version:8,projection:{type:'globe'},sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#05080b'}}]};
-style.glyphs=VEC_GLYPHS;
-style.sources.ofm={type:'vector',url:VEC_URL,attribution:VEC_ATTR};
 var initBase=S.base;var curBase=initBase;
-vectorLayers(S.lang).forEach(function(l){VEC_IDS.push(l.id);l.layout=Object.assign({visibility:initBase==='vector'?'visible':'none'},l.layout||{});style.layers.push(l);});
 order.forEach(function(k){
   if(k==='vector')return;
   style.sources[k]={type:'raster',tiles:BASES[k].tiles,tileSize:256,maxzoom:BASES[k].max,attribution:BASES[k].attr};
