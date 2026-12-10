@@ -12,9 +12,6 @@
 
 #### <p align="center"> End-to-End Artificial Intelligence Platform for Automated Helipad Detection and Geospatial Intelligence from Satellite Imagery
 
-<br>
-
-##### <p align="center"> <em>Evaluating Visual Detectors Without Ground Truth: Data Lineage, Human Review and Image Semiotics in Helipad Detection from São Paulo Satellite Imagery</em>   
 
 <!--
 <h1 align="center">🚁 $$\Huge{\textbf{\color{#FFFFFF}{Helipad}}\space\textbf{\color{#8B0000}{D}}\textbf{\color{#991414}{e}}\textbf{\color{#A61B1B}{t}}\textbf{\color{#B32222}{e}}\textbf{\color{#C62828}{c}}\textbf{\color{#D32F2F}{t}}\textbf{\color{#C62828}{o}}\textbf{\color{#B71C1C}{r}}}$$</h1>
@@ -36,6 +33,11 @@
 <a href="https://github.com/topics/geospatial">Geospatial Intelligence</a>
 
 </div>
+
+<br><br>
+
+##### <p align="center"> <em>Evaluating Visual Detectors Without Ground Truth: Data Lineage, Human Review and Image Semiotics in Helipad Detection from São Paulo Satellite Imagery</em>   
+
 
 <br><br>
 
