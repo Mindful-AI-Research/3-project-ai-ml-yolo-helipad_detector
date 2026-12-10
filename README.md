@@ -48,7 +48,7 @@
 
 
 <!-- ========= START TEASER ========= -->
-###### <p align="center"> *Not every rooftop is just* ... ***A rooftop*** ... 👀
+###### <p align="center"> *Not every rooftop is just* ... ***A rooftop*** ... 𓂀
 
 ###### <p align="center"> Before teaching machines to see, we should understand how humans learn to see.
 
