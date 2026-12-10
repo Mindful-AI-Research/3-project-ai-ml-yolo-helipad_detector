@@ -486,6 +486,11 @@ GLOBAL_CSS = """
     .hd-legend .row { display: flex; justify-content: space-between; color: #B7C7D3; font-size: 11px; }
 
     .hd-center-title { text-align: center; color: #F1F5F9; font-size: 1.15rem; font-weight: 600; margin: 26px 0 4px 0; }
+    /* framed satellite imagery: capped size, teal frame, centred */
+    .hd-sat { margin: 6px auto 14px auto; max-width: 300px; padding: 6px; border: 1px solid rgba(20,184,166,.55);
+              border-radius: 14px; background: rgba(8,14,20,.72); box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 8px 22px rgba(0,0,0,.45); }
+    .hd-sat img { display: block; width: 100%; height: auto; border-radius: 9px; }
+    [data-testid="stImage"] img:not([src$=".svg"]) { border: 1px solid rgba(20,184,166,.5); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
     .hd-center-cap { text-align: center; color: #C9D6E2; font-size: 13.5px; line-height: 1.6; margin: 6px auto 14px auto; max-width: 880px; }
     [data-testid="stImage"] { text-align: center; }
     /* Soft entrance for tab content and figures (skipped when the OS asks for less motion) */
@@ -2249,6 +2254,18 @@ def render_band(kind: str, label: str, message: str) -> None:
     )
 
 
+def _sat_img(src, alt: str = "satellite tile") -> None:
+    """Show satellite imagery in a framed, size-capped card. `src` = URL or local file path."""
+    try:
+        if not str(src).startswith(("http://", "https://", "data:")):
+            _p = Path(src)
+            _mime = "image/png" if _p.suffix.lower() == ".png" else "image/jpeg"
+            src = f"data:{_mime};base64," + base64.b64encode(_p.read_bytes()).decode()
+        st.markdown(f"<div class='hd-sat'><img src='{src}' alt='{alt}'></div>", unsafe_allow_html=True)
+    except Exception:
+        st.image(str(src), width="stretch")
+
+
 _FIG_BASE = ("https://raw.githubusercontent.com/Mindful-AI-Research/"
              "3-project-ai-ml-yolo-helipad_detector/main/assets/figures/")
 
@@ -2306,7 +2323,7 @@ with tab1:
         _gcols = st.columns(min(len(_up_files), 4))
         for _gi, _gp in enumerate(_up_files[:4]):
             with _gcols[_gi % len(_gcols)]:
-                st.image(str(_gp), width="stretch")
+                _sat_img(_gp, "sample satellite tile")
     _fig_lang_u = "pt" if st.session_state.get("lang", "pt") == "pt" else "en"
     st.image(f"{_FIG_BASE}fig4_{_fig_lang_u}.svg", width="stretch")
 
@@ -2991,7 +3008,7 @@ with tab_about:
         _tcols = st.columns(3)
         for _k, _c in enumerate(_tcols, start=1):
             with _c:
-                st.image(f"{_tiles_base}{_pref}_0{_k}.png", width="stretch")
+                _sat_img(f"{_tiles_base}{_pref}_0{_k}.png", "satellite tile" if _pref == "tile" else "detection example")
     st.caption(
         ("Em cima: tiles de satélite originais. Embaixo: detecções do modelo (exemplos escolhidos, confiança 0,94–0,97). "
          "Uma detecção é candidata à revisão humana, não uma confirmação.")
