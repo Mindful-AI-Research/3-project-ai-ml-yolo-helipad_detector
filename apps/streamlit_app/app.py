@@ -487,7 +487,7 @@ GLOBAL_CSS = """
 
     .hd-center-title { text-align: center; color: #F1F5F9; font-size: 1.15rem; font-weight: 600; margin: 26px 0 4px 0; }
     /* framed satellite imagery: capped size, teal frame, centred */
-    .hd-sat { margin: 6px auto 14px auto; max-width: 300px; padding: 6px; border: 1px solid rgba(20,184,166,.55);
+    .hd-sat { margin: 6px auto 14px auto; max-width: 230px; padding: 6px; border: 1px solid rgba(20,184,166,.55);
               border-radius: 14px; background: rgba(8,14,20,.72); box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 8px 22px rgba(0,0,0,.45); }
     .hd-sat img { display: block; width: 100%; height: auto; border-radius: 9px; }
     [data-testid="stImage"] img:not([src$=".svg"]) { border: 1px solid rgba(20,184,166,.5); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
