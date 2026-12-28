@@ -6,18 +6,22 @@
 
 <br><br><br><br>
 
+
 <!-- ========= START title ========= -->
 <p align="center">
    <img src="https://github.com/user-attachments/assets/dd86b10d-577f-45aa-8734-d4127e0a714b" />
 
-#### <p align="center"> End-to-End Artificial Intelligence Platform for Automated Helipad Detection and Geospatial Intelligence from Satellite Imagery
+### <p align="center"> End-to-End Artificial Intelligence Platform for Automated Helipad Detection and Geospatial Intelligence from Satellite Imagery
 
+<br>
 
-<!--
-<h1 align="center">🚁 $$\Huge{\textbf{\color{#FFFFFF}{Helipad}}\space\textbf{\color{#8B0000}{D}}\textbf{\color{#991414}{e}}\textbf{\color{#A61B1B}{t}}\textbf{\color{#B32222}{e}}\textbf{\color{#C62828}{c}}\textbf{\color{#D32F2F}{t}}\textbf{\color{#C62828}{o}}\textbf{\color{#B71C1C}{r}}}$$</h1>
--->
+#### <p align="center"> <em>Evaluating Visual Detectors Without Ground Truth: Data Lineage, Human Review and Image Semiotics in Helipad Detection from São Paulo Satellite Imagery</em>   
 
 <br><br>
+
+<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+
+<br><br><!-- ========= Ebnd title ========= -->
 
 
 <div align="center">
@@ -34,17 +38,15 @@
 
 </div>
 
-<br><br>
-
-##### <p align="center"> <em>Evaluating Visual Detectors Without Ground Truth: Data Lineage, Human Review and Image Semiotics in Helipad Detection from São Paulo Satellite Imagery</em>   
-
 
 <br><br>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
 
 <br><br>
-<!-- ========= Ebnd title ========= -->
+
+<!-- ========= START HERO (pipeline + satellite) ========= -->
+
 
 
 <!-- ========= START TEASER ========= -->
@@ -61,7 +63,7 @@
 #### <p align="center"> ⚡️
 
 
-<br>
+<br><br>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
 
